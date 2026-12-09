@@ -1,0 +1,73 @@
+<?php
+
+return [
+    'accepted' => ':Attribute harus diterima.',
+    'after' => ':Attribute harus tanggal setelah :date.',
+    'after_or_equal' => ':Attribute harus tanggal setelah atau sama dengan :date.',
+    'alpha' => ':Attribute hanya boleh berisi huruf.',
+    'alpha_dash' => ':Attribute hanya boleh berisi huruf, angka, strip, dan garis bawah.',
+    'alpha_num' => ':Attribute hanya boleh berisi huruf dan angka.',
+    'array' => ':Attribute harus berupa daftar.',
+    'before' => ':Attribute harus tanggal sebelum :date.',
+    'before_or_equal' => ':Attribute harus tanggal sebelum atau sama dengan :date.',
+    'between' => [
+        'array' => ':Attribute harus memiliki :min sampai :max item.',
+        'file' => ':Attribute harus berukuran :min sampai :max kilobita.',
+        'numeric' => ':Attribute harus bernilai antara :min sampai :max.',
+        'string' => ':Attribute harus berisi :min sampai :max karakter.',
+    ],
+    'boolean' => ':Attribute harus bernilai benar atau salah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date' => ':Attribute bukan tanggal yang valid.',
+    'date_format' => ':Attribute tidak sesuai format :format.',
+    'different' => ':Attribute dan :other harus berbeda.',
+    'digits' => ':Attribute harus terdiri dari :digits angka.',
+    'digits_between' => ':Attribute harus terdiri dari :min sampai :max angka.',
+    'email' => ':Attribute harus berupa alamat email yang valid.',
+    'enum' => ':Attribute yang dipilih tidak valid.',
+    'exists' => ':Attribute yang dipilih tidak valid.',
+    'in' => ':Attribute yang dipilih tidak valid.',
+    'integer' => ':Attribute harus berupa bilangan bulat.',
+    'max' => [
+        'array' => ':Attribute maksimal berisi :max item.',
+        'file' => ':Attribute maksimal berukuran :max kilobita.',
+        'numeric' => ':Attribute maksimal bernilai :max.',
+        'string' => ':Attribute maksimal berisi :max karakter.',
+    ],
+    'min' => [
+        'array' => ':Attribute minimal berisi :min item.',
+        'file' => ':Attribute minimal berukuran :min kilobita.',
+        'numeric' => ':Attribute minimal bernilai :min.',
+        'string' => ':Attribute minimal berisi :min karakter.',
+    ],
+    'numeric' => ':Attribute harus berupa angka.',
+    'password' => [
+        'letters' => ':Attribute harus mengandung minimal satu huruf.',
+        'mixed' => ':Attribute harus mengandung huruf besar dan huruf kecil.',
+        'numbers' => ':Attribute harus mengandung minimal satu angka.',
+        'symbols' => ':Attribute harus mengandung minimal satu simbol.',
+        'uncompromised' => ':Attribute ini pernah bocor di internet. Gunakan :attribute lain.',
+    ],
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':Attribute wajib diisi.',
+    'required_if' => ':Attribute wajib diisi bila :other adalah :value.',
+    'same' => ':Attribute dan :other harus sama.',
+    'size' => [
+        'array' => ':Attribute harus berisi :size item.',
+        'file' => ':Attribute harus berukuran :size kilobita.',
+        'numeric' => ':Attribute harus bernilai :size.',
+        'string' => ':Attribute harus berisi :size karakter.',
+    ],
+    'string' => ':Attribute harus berupa teks.',
+    'unique' => ':Attribute sudah digunakan.',
+
+    'custom' => [
+        'birth_date' => ['before_or_equal' => 'Tanggal lahir tidak boleh melebihi hari ini.'],
+        'visit_date' => ['after_or_equal' => 'Tanggal kunjungan tidak boleh sebelum hari ini.'],
+        'examined_at' => ['before_or_equal' => 'Waktu periksa tidak boleh melebihi waktu sekarang.'],
+    ],
+
+    'attributes' => [
+        'email' => 'email',
+    ],
+];
