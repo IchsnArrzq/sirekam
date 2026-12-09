@@ -29,8 +29,19 @@ services:
     image: sirekam-app:prod
     container_name: sirekam-prod
     restart: unless-stopped
+    # Dibaca compose di host (sebagai root), lalu diberikan sebagai variabel
+    # environment. Bukan di-mount sebagai berkas: .env server chmod 600 milik
+    # root, tidak terbaca www-data, dan Laravel diam-diam jatuh ke default
+    # (DB sqlite). Config di-cache entrypoint saat start, jadi PHP-FPM tidak
+    # butuh variabelnya. Setelah mengubah .env: docker compose ... up -d.
+    env_file: .env
+    # Selalu PostgreSQL server-infra (postgres-main), apa pun isi .env.
+    # DB_DATABASE, DB_USERNAME, DB_PASSWORD tetap dari .env.
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres-main
+      DB_PORT: "5432"
     volumes:
-      - ${APP_ENV_FILE:-./.env}:/var/www/html/.env:ro
       # Harus milik UID 82 (www-data image Alpine); entrypoint membuat subfoldernya.
       - ${SIREKAM_STORAGE_DIR:-/opt/data/sirekam/storage}:/var/www/html/storage
     # internal: dijangkau web. app-network: menjangkau postgres-main.
