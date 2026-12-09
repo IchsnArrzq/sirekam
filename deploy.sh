@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-COMPOSE="docker compose -f docker-compose.prod.yml"
+COMPOSE="docker compose"
 
 if [ ! -f .env ]; then
     cp .env.production.example .env

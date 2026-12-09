@@ -6,22 +6,13 @@ Aplikasi rekam medis rawat jalan: pendaftaran pasien, kunjungan per poliklinik, 
 
 ## Menjalankan
 
-Semua perintah PHP/Composer/Node dijalankan di dalam container.
+`docker-compose.yml` hanya berisi stack production untuk VPS (lihat "Deploy ke VPS"); compose development lokal (bind mount kode, Postgres sendiri, Vite HMR) sudah dihapus. Versi lamanya masih ada di riwayat git:
 
 ```bash
-cp .env.example .env
-docker compose up -d                          # app (php-fpm), web (nginx), db (postgres)
-docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate --seed
-docker compose run --rm node npm install
-docker compose run --rm node npm run build    # atau: docker compose --profile dev up -d node (HMR)
+git show 1225199:docker-compose.yml > docker-compose.dev.yml
 ```
 
-Buka http://localhost:8080. Port bisa diubah lewat `APP_PORT`, `FORWARD_DB_PORT` (default 5433), `VITE_PORT`.
-
-`vendor/` disimpan di named volume Docker karena bind mount dari drive Windows sangat lambat; container `app` otomatis menjalankan `composer install` bila volume masih kosong.
-
-### Akun demo (seeder, khusus development)
+### Akun demo (`bash deploy.sh --seed`)
 
 | Role | Email | Kata sandi |
 |---|---|---|
@@ -29,13 +20,6 @@ Buka http://localhost:8080. Port bisa diubah lewat `APP_PORT`, `FORWARD_DB_PORT`
 | Admin (pendaftaran) | admin@sirekam.test | password |
 | Dokter | dokter@sirekam.test | password |
 | Perekam Medis | rekammedis@sirekam.test | password |
-
-### Test & format
-
-```bash
-docker compose exec app php artisan test      # memakai database sirekam_test
-docker compose exec app vendor/bin/pint
-```
 
 ## Deploy ke VPS (Docker)
 
@@ -45,7 +29,7 @@ Production berjalan di VPS bersama (`ichsnarrzq.my.id`) di belakang reverse prox
 internet ─443─> reverse-proxy-nginx ─> sirekam-nginx-prod (web) ─> sirekam-prod (app, PHP-FPM) ─> postgres-main
 ```
 
-Stack `docker-compose.prod.yml` hanya berisi `app` (kode dan aset dibundel ke image) dan `web` (Nginx). TLS, sertifikat, dan database **tidak** didefinisikan di sini; keduanya dijangkau lewat network eksternal `app-network`. Tidak ada port host yang dibuka.
+Stack `docker-compose.yml` hanya berisi `app` (kode dan aset dibundel ke image) dan `web` (Nginx). TLS, sertifikat, dan database **tidak** didefinisikan di sini; keduanya dijangkau lewat network eksternal `app-network`. Tidak ada port host yang dibuka.
 
 | Yang | Letak di VPS |
 |---|---|
